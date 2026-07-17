@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TechStore Cloud</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+
+    <div class="container">
+
+        <a class="navbar-brand fw-bold fs-3" href="#">
+            💻 TechStore Cloud
+        </a>
+
+        <button
+            class="btn btn-warning position-relative"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#carritoCanvas">
+
+            🛒 Carrito
+
+            <span
+                class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                id="contador-carrito">
+
+                0
+
+            </span>
+
+        </button>
+
+    </div>
+
+</nav>
+
+<!-- BANNER -->
+
+<div class="container mt-4">
+
+    <div class="bg-primary text-white rounded-4 p-5 shadow">
+
+        <h1 class="display-5 fw-bold">
+
+            Bienvenido a TechStore Cloud
+
+        </h1>
+
+        <p class="lead">
+
+            Encuentra laptops, monitores, accesorios y equipos tecnológicos al mejor precio.
+
+        </p>
+
+    </div>
+
+</div>
+
+<!-- BUSCADOR -->
+
+<div class="container mt-5">
+
+    <div class="row g-3 align-items-center">
+
+        <div class="col-lg-6">
+
+            <input
+                id="buscar"
+                type="text"
+                class="form-control form-control-lg"
+                placeholder="🔍 Buscar productos...">
+
+        </div>
+
+    </div>
+
+    <div class="mt-4 d-flex flex-wrap gap-2">
+
+        <button class="btn btn-outline-primary categoria" data-categoria="Todos">
+            Todos
+        </button>
+
+        <button class="btn btn-outline-primary categoria" data-categoria="Laptops">
+            💻 Laptops
+        </button>
+
+        <button class="btn btn-outline-primary categoria" data-categoria="Accesorios">
+            ⌨️ Accesorios
+        </button>
+
+        <button class="btn btn-outline-primary categoria" data-categoria="Monitores">
+            🖥️ Monitores
+        </button>
+
+        <button class="btn btn-outline-primary categoria" data-categoria="Audio">
+            🎧 Audio
+        </button>
+
+    </div>
+
+</div>
+
+<!-- CARRITO -->
+
+<div class="offcanvas offcanvas-end" tabindex="-1" id="carritoCanvas">
+
+    <div class="offcanvas-header">
+
+        <h5>🛒 Mi Carrito</h5>
+
+        <button class="btn-close" data-bs-dismiss="offcanvas"></button>
+
+    </div>
+
+    <div class="offcanvas-body">
+
+        <div id="lista-carrito">
+
+            <p class="text-muted">
+                Tu carrito está vacío.
+            </p>
+
+        </div>
+
+        <hr>
+
+        <h4 id="total">
+            Total: $0.00
+        </h4>
+
+        <button class="btn btn-success w-100">
+
+            Finalizar compra
+
+        </button>
+
+    </div>
+
+</div>
+
+<!-- MODAL -->
+
+<div class="modal fade" id="modalProducto">
+
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h5 id="tituloModal" class="modal-title fw-bold"></h5>
+
+                <button
+                    class="btn-close"
+                    data-bs-dismiss="modal">
+                </button>
+
+            </div>
+
+            <div class="modal-body text-center">
+
+                <img
+                    id="imagenModal"
+                    class="img-fluid rounded shadow mb-4"
+                    style="max-height:350px;object-fit:contain;">
+
+                <h2
+                    id="precioModal"
+                    class="text-success fw-bold">
+                </h2>
+
+                <p
+                    id="descripcionModal"
+                    class="fs-5">
+                </p>
+
+                <span
+                    id="categoriaModal"
+                    class="badge bg-primary fs-6">
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- PRODUCTOS -->
+
+<div class="container mt-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+
+        <h2 class="fw-bold">
+
+            Nuestros Productos
+
+        </h2>
+
+    </div>
+
+    <div class="row" id="productos">
+
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer class="bg-dark text-white text-center mt-5 py-4">
+
+    <h4>
+
+        💻 TechStore Cloud
+
+    </h4>
+
+    <p>
+
+        Tienda virtual desarrollada con HTML, Bootstrap, Node.js, Express y MySQL.
+
+    </p>
+
+    <small>
+
+        © 2026 Todos los derechos reservados.
+
+    </small>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="js/app.js"></script>
+
+</body>
+
+</html>

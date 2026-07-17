@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="container mt-5">
+
+    <h2 class="mb-4">
+        ⚙️ Panel de Administración
+    </h2>
+
+    <div class="card p-4 mb-4">
+
+        <h4>Agregar Producto</h4>
+
+        <input
+            type="text"
+            id="nombre"
+            class="form-control mb-2"
+            placeholder="Nombre">
+
+        <textarea
+            id="descripcion"
+            class="form-control mb-2"
+            placeholder="Descripción"></textarea>
+
+        <input
+            type="number"
+            id="precio"
+            class="form-control mb-2"
+            placeholder="Precio">
+
+        <input
+            type="text"
+            id="categoria"
+            class="form-control mb-2"
+            placeholder="Categoría">
+
+        <label class="form-label">Imagen del producto</label>
+
+<input
+    type="file"
+    id="archivoImagen"
+    class="form-control mb-3"
+    accept="image/*">
+
+<img
+    id="vistaPrevia"
+    src="images/noimage.png"
+    class="img-thumbnail mb-3"
+    style="max-width:200px;max-height:200px;object-fit:contain;">
+
+<input
+    type="hidden"
+    id="imagen">
+
+        <button
+            class="btn btn-success"
+            onclick="guardarProducto()">
+
+            Guardar Producto
+
+        </button>
+
+    </div>
+
+    <h4>Productos Registrados</h4>
+
+    <table class="table table-bordered">
+
+        <thead class="table-dark">
+
+            <tr>
+
+                <th>ID</th>
+                <th>Imagen</th>
+                <th>Nombre</th>
+                <th>Precio</th>
+                <th>Categoría</th>
+                <th>Acciones</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody id="tablaProductos">
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<script src="js/admin.js"></script>
+
+</body>
+</html>
