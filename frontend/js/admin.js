@@ -2,7 +2,7 @@
 // URLS DEL BACKEND EN RAILWAY
 // ====================================
 
-const API_URL = "https://techstore-cloud-production.up.railway.app";
+const API_URL = "https://techstore-cloud-production-2a54.up.railway.app";
 
 const URL = `${API_URL}/api/productos`;
 

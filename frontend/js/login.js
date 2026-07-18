@@ -19,7 +19,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // ====================================
 
     const API_URL =
-        "https://techstore-cloud-production.up.railway.app";
+        "https://techstore-cloud-production-2a54.up.railway.app";
 
 
     // ====================================

@@ -1,9 +1,9 @@
 // ==========================
 // URL DEL BACKEND EN RAILWAY
 // ==========================
-const URL = "https://techstore-cloud-production.up.railway.app/api/productos";
+const URL = "https://techstore-cloud-production-2a54.up.railway.app/api/productos";
 
-const API_URL = "https://techstore-cloud-production.up.railway.app";
+const API_URL = "https://techstore-cloud-production-2a54.up.railway.app";
 
 // Variables globales
 let productos = [];
