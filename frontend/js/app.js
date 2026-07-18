@@ -1,10 +1,17 @@
-const URL = "http://localhost:3000/api/productos";
+// ==========================
+// URL DEL BACKEND EN RAILWAY
+// ==========================
+const URL = "https://techstore-cloud-production.up.railway.app/api/productos";
+
+const API_URL = "https://techstore-cloud-production.up.railway.app";
 
 // Variables globales
 let productos = [];
 let carrito = [];
 
-// Cargar carrito guardado
+// ==========================
+// CARGAR CARRITO GUARDADO
+// ==========================
 const carritoGuardado = localStorage.getItem("carrito");
 
 if (carritoGuardado) {
@@ -20,6 +27,10 @@ async function cargarProductos() {
 
         const respuesta = await fetch(URL);
 
+        if (!respuesta.ok) {
+            throw new Error("Error al obtener los productos");
+        }
+
         productos = await respuesta.json();
 
         mostrarProductos(productos);
@@ -27,6 +38,14 @@ async function cargarProductos() {
     } catch (error) {
 
         console.error("Error al cargar productos:", error);
+
+        document.getElementById("productos").innerHTML = `
+            <div class="col-12">
+                <div class="alert alert-danger">
+                    No se pudieron cargar los productos.
+                </div>
+            </div>
+        `;
 
     }
 
@@ -39,50 +58,67 @@ function mostrarProductos(listaProductos) {
 
     let html = "";
 
-    listaProductos.forEach(producto => {
+    if (listaProductos.length === 0) {
 
-        html += `
-        <div class="col-md-4 mb-4">
+        html = `
+            <div class="col-12 text-center">
+                <p class="text-muted">
+                    No se encontraron productos.
+                </p>
+            </div>
+        `;
 
-            <div class="card h-100 shadow">
+    } else {
 
-                <img
-                    src="http://localhost:3000/uploads/${producto.imagen}"
-                    class="card-img-top"
-                    alt="${producto.nombre}">
+        listaProductos.forEach(producto => {
 
-                <div class="card-body d-flex flex-column">
+            html += `
+            <div class="col-12 col-sm-6 col-lg-4 mb-4">
 
-                    <h5>${producto.nombre}</h5>
+                <div class="card h-100 shadow">
 
-                    <p>${producto.descripcion}</p>
+                    <img
+                        src="${API_URL}/uploads/${producto.imagen}"
+                        class="card-img-top"
+                        alt="${producto.nombre}"
+                        onerror="this.src='images/no-image.png';">
 
-                    <h4 class="text-primary">$${producto.precio}</h4>
+                    <div class="card-body d-flex flex-column">
 
-                    <button
-                        class="btn btn-primary w-100 mt-auto"
-                        onclick="agregarCarrito(${producto.id})">
+                        <h5>${producto.nombre}</h5>
 
-                        Agregar al carrito
+                        <p>${producto.descripcion}</p>
 
-                    </button>
+                        <h4 class="text-primary">
+                            $${Number(producto.precio).toFixed(2)}
+                        </h4>
 
-                    <button
-                        class="btn btn-outline-secondary w-100 mt-2"
-                        onclick="verDetalle(${producto.id})">
+                        <button
+                            class="btn btn-primary w-100 mt-auto"
+                            onclick="agregarCarrito(${producto.id})">
 
-                        Ver detalles
+                            🛒 Agregar al carrito
 
-                    </button>
+                        </button>
+
+                        <button
+                            class="btn btn-outline-secondary w-100 mt-2"
+                            onclick="verDetalle(${producto.id})">
+
+                            👁️ Ver detalles
+
+                        </button>
+
+                    </div>
 
                 </div>
 
             </div>
+            `;
 
-        </div>
-        `;
+        });
 
-    });
+    }
 
     document.getElementById("productos").innerHTML = html;
 
@@ -95,9 +131,16 @@ function agregarCarrito(id) {
 
     const producto = productos.find(p => p.id == id);
 
+    if (!producto) {
+        return;
+    }
+
     carrito.push(producto);
 
-    localStorage.setItem("carrito", JSON.stringify(carrito));
+    localStorage.setItem(
+        "carrito",
+        JSON.stringify(carrito)
+    );
 
     actualizarCarrito();
 
@@ -108,7 +151,9 @@ function agregarCarrito(id) {
 // ==========================
 function actualizarCarrito() {
 
-    document.getElementById("contador-carrito").textContent = carrito.length;
+    document.getElementById(
+        "contador-carrito"
+    ).textContent = carrito.length;
 
     let html = "";
     let total = 0;
@@ -124,13 +169,15 @@ function actualizarCarrito() {
 
                 <h6>${producto.nombre}</h6>
 
-                <p>$${producto.precio}</p>
+                <p>
+                    $${Number(producto.precio).toFixed(2)}
+                </p>
 
                 <button
                     class="btn btn-danger btn-sm"
                     onclick="eliminarProducto(${index})">
 
-                    Eliminar
+                    🗑️ Eliminar
 
                 </button>
 
@@ -143,13 +190,21 @@ function actualizarCarrito() {
 
     if (carrito.length === 0) {
 
-        html = "<p class='text-muted'>Tu carrito está vacío.</p>";
+        html = `
+            <p class="text-muted">
+                Tu carrito está vacío.
+            </p>
+        `;
 
     }
 
-    document.getElementById("lista-carrito").innerHTML = html;
+    document.getElementById(
+        "lista-carrito"
+    ).innerHTML = html;
 
-    document.getElementById("total").textContent =
+    document.getElementById(
+        "total"
+    ).textContent =
         "Total: $" + total.toFixed(2);
 
 }
@@ -161,7 +216,10 @@ function eliminarProducto(index) {
 
     carrito.splice(index, 1);
 
-    localStorage.setItem("carrito", JSON.stringify(carrito));
+    localStorage.setItem(
+        "carrito",
+        JSON.stringify(carrito)
+    );
 
     actualizarCarrito();
 
@@ -170,43 +228,63 @@ function eliminarProducto(index) {
 // ==========================
 // BUSCADOR
 // ==========================
-document.getElementById("buscar").addEventListener("keyup", function () {
+const buscador = document.getElementById("buscar");
 
-    const texto = this.value.toLowerCase();
+if (buscador) {
 
-    const filtrados = productos.filter(producto =>
-        producto.nombre.toLowerCase().includes(texto)
+    buscador.addEventListener(
+        "keyup",
+        function () {
+
+            const texto =
+                this.value.toLowerCase();
+
+            const filtrados =
+                productos.filter(producto =>
+                    producto.nombre
+                        .toLowerCase()
+                        .includes(texto)
+                );
+
+            mostrarProductos(filtrados);
+
+        }
     );
 
-    mostrarProductos(filtrados);
-
-});
+}
 
 // ==========================
 // FILTRO POR CATEGORÍAS
 // ==========================
-const botonesCategoria = document.querySelectorAll(".categoria");
+const botonesCategoria =
+    document.querySelectorAll(".categoria");
 
 botonesCategoria.forEach(boton => {
 
-    boton.addEventListener("click", () => {
+    boton.addEventListener(
+        "click",
+        () => {
 
-        const categoria = boton.dataset.categoria;
+            const categoria =
+                boton.dataset.categoria;
 
-        if (categoria === "Todos") {
+            if (categoria === "Todos") {
 
-            mostrarProductos(productos);
-            return;
+                mostrarProductos(productos);
+
+                return;
+
+            }
+
+            const filtrados =
+                productos.filter(producto =>
+                    producto.categoria === categoria
+                );
+
+            mostrarProductos(filtrados);
 
         }
-
-        const filtrados = productos.filter(producto =>
-            producto.categoria === categoria
-        );
-
-        mostrarProductos(filtrados);
-
-    });
+    );
 
 });
 
@@ -215,32 +293,51 @@ botonesCategoria.forEach(boton => {
 // ==========================
 function verDetalle(id) {
 
-    const producto = productos.find(p => p.id == id);
+    const producto =
+        productos.find(p => p.id == id);
 
-    document.getElementById("tituloModal").textContent = producto.nombre;
+    if (!producto) {
+        return;
+    }
 
-    document.getElementById("imagenModal").src =
-        "http://localhost:3000/uploads/" + producto.imagen;
+    document.getElementById(
+        "tituloModal"
+    ).textContent = producto.nombre;
 
-    document.getElementById("precioModal").textContent =
-        "$" + producto.precio;
+    document.getElementById(
+        "imagenModal"
+    ).src =
+        `${API_URL}/uploads/${producto.imagen}`;
 
-    document.getElementById("descripcionModal").textContent =
+    document.getElementById(
+        "precioModal"
+    ).textContent =
+        "$" + Number(producto.precio).toFixed(2);
+
+    document.getElementById(
+        "descripcionModal"
+    ).textContent =
         producto.descripcion;
 
-    document.getElementById("categoriaModal").textContent =
+    document.getElementById(
+        "categoriaModal"
+    ).textContent =
         producto.categoria;
 
-    const modal = new bootstrap.Modal(
-        document.getElementById("modalProducto")
-    );
+    const modal =
+        new bootstrap.Modal(
+            document.getElementById(
+                "modalProducto"
+            )
+        );
 
     modal.show();
 
 }
 
 // ==========================
-// INICIAR
+// INICIAR APLICACIÓN
 // ==========================
 cargarProductos();
+
 actualizarCarrito();
